@@ -3,7 +3,7 @@
   const BASE = '/plesir-nusa-penida';
   const KEY = 'plesir-preview';
   const real = window.fetch.bind(window);
-  const libs = Promise.all([import(`${BASE}/js/schema.js`), import(`${BASE}/js/pricing.js`), real(`${BASE}/seed.json`).then((r) => r.json())]);
+  const libs = Promise.all([import(`${BASE}/js/schema.js?v=my82a5rx`), import(`${BASE}/js/pricing.js?v=my82a5rx`), real(`${BASE}/seed.json?v=my82a5rx`).then((r) => r.json())]);
   let mem = null;
   const load = (seed) => { try { mem = JSON.parse(localStorage.getItem(KEY)) || mem; } catch { /* storage blocked */ } return mem || (mem = structuredClone(seed)); };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { /* full or blocked: keep in memory */ } };

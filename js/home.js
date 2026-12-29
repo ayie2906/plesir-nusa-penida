@@ -1,6 +1,6 @@
-import { $, $$, api, esc, footer, hours, idr, isSample, loadPlan, photo, savePlan, steppers } from './common.js';
-import { dayMinutes, quote, routeOrder } from './pricing.js';
-import { drawMap } from './map.js';
+import { $, $$, api, esc, footer, hours, idr, isSample, loadPlan, photo, savePlan, steppers } from './common.js?v=my82a5rx';
+import { dayMinutes, quote, routeOrder } from './pricing.js?v=my82a5rx';
+import { drawMap } from './map.js?v=my82a5rx';
 
 const plan = loadPlan();
 const f = $('#start');
