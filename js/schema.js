@@ -85,7 +85,7 @@ export const SETTINGS = {
   address: { label: 'Address', type: 'text', def: '', public: true },
   notify_email: { label: 'Send new booking alerts to', type: 'text', def: '', help: 'Leave empty to use the admin login email' },
   auto_confirm: { label: 'Confirm bookings automatically', type: 'bool', def: '0', help: 'If off, bookings wait for you to confirm them. Confirming always sends the email' },
-  day_hours: { label: 'Hours included per day', type: 'int', def: '10', public: true },
+  day_hours: { label: 'Hours included per day', type: 'int', def: '8', public: true },
   lead_days: { label: 'Days of notice needed', type: 'int', def: '1', public: true },
   confirm_note: { label: 'Extra text in the confirmation email', type: 'textarea', def: 'Your driver meets you at the pickup point. Please bring cash for food, tips and anything you buy on the way.' },
 };

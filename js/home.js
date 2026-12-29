@@ -1,5 +1,5 @@
-import { $, $$, api, esc, footer, hours, idr, loadPlan, photo, savePlan, steppers } from './common.js';
-import { dayMinutes, quote } from './pricing.js';
+import { $, $$, api, esc, footer, hours, idr, isSample, loadPlan, photo, savePlan, steppers } from './common.js';
+import { dayMinutes, quote, routeOrder } from './pricing.js';
 import { drawMap } from './map.js';
 
 const plan = loadPlan();
@@ -27,10 +27,11 @@ function dock() {
 const buttons = () => $$('.add').forEach((b) => { const on = plan.stops.includes(+b.dataset.id); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Added' : 'Add'; });
 
 $('#triplist').innerHTML = cat.trips.map((t) => {
-  const stops = t.destination_ids.map(byId);
+  const stops = routeOrder(t.destination_ids.map(byId));
   const { total } = quote({ stops, extras: [], adults: 1, children: 0 });
-  return `<article class="trip"><svg class="map" data-t="${t.id}"></svg><div><h3>${esc(t.name)}</h3><p>${esc(t.description)}</p><ol>${stops.map((s) => `<li>${esc(s.name)}</li>`).join('')}</ol></div>
-    <div class="side"><b>${idr(total)}</b><small>Entrance fees per adult. About ${hours(dayMinutes(stops))}.</small><button class="btn" data-trip="${t.id}">Use this route</button></div></article>`;
+  return `<article class="trip"><ol class="strip" style="--n:${stops.length}">${stops.map((s) => `<li><img src="${esc(photo(s.image, 560, 760))}" alt="" loading="lazy"><span>${esc(s.name)}</span></li>`).join('')}</ol>
+    <div class="about"><svg class="map" data-t="${t.id}"></svg><div class="txt"><h3>${esc(t.name)}</h3><p>${esc(t.description)}</p></div>
+    <dl><div><dt>Whole day</dt><dd>About ${hours(dayMinutes(stops))}</dd></div><div><dt>Entrance fees</dt><dd>${idr(total)} per adult</dd></div></dl><button class="btn" data-trip="${t.id}">Use this route</button></div></article>`;
 }).join('');
 cat.trips.forEach((t) => drawMap($(`svg[data-t="${t.id}"]`), { stops: cat.destinations, chosen: t.destination_ids, title: `Route map, ${t.name}` }));
 $('#trips').hidden = !cat.trips.length;
@@ -44,10 +45,14 @@ $('.tabs').innerHTML = regions.map((r, i) => `<button type="button" aria-pressed
 $('.tabs').addEventListener('click', (e) => {
   const r = e.target.dataset.r; if (!r) return;
   $$('.tabs button').forEach((b) => b.setAttribute('aria-pressed', b === e.target));
-  $$('.place').forEach((p) => { p.hidden = r !== 'All' && p.dataset.r !== r; });
+  places(r);
 });
-$('.places').innerHTML = cat.destinations.map((d) => `<article class="place" data-r="${esc(d.region)}"><div class="pic"><img src="${esc(photo(d.image, 640, 480))}" alt="${esc(d.name)}" loading="lazy" width="640" height="480"></div>
-  <h3>${esc(d.name)}</h3><p>${esc(d.description)}</p><div class="foot"><div><b>${d.price_adult ? idr(d.price_adult) : 'Free'}</b><small>per adult${d.price_child !== d.price_adult ? `, ${idr(d.price_child)} per child` : ''}</small></div><button type="button" class="add" data-id="${d.id}" aria-label="Add ${esc(d.name)}"></button></div></article>`).join('');
+function places(r) {
+  $('.places').innerHTML = cat.destinations.filter((d) => r === 'All' || d.region === r).map((d) => `<article class="place"><img src="${esc(photo(d.image, 900, 720))}" alt="${esc(d.name)}" loading="lazy">
+  <div class="cap"><h3>${esc(d.name)}</h3><p>${esc(d.description)}</p><div class="foot"><div><b>${d.price_adult ? idr(d.price_adult) : 'Free'}</b><small>per adult${d.price_child !== d.price_adult ? `, ${idr(d.price_child)} per child` : ''}</small></div><button type="button" class="add" data-id="${d.id}" aria-label="Add ${esc(d.name)}"></button></div></div></article>`).join('');
+  buttons();
+}
+places('All');
 $('.places').addEventListener('click', (e) => {
   const id = +e.target.dataset?.id; if (!id) return;
   plan.stops = plan.stops.includes(id) ? plan.stops.filter((x) => x !== id) : [...plan.stops, id];
@@ -55,7 +60,7 @@ $('.places').addEventListener('click', (e) => {
 });
 
 $('.cars').innerHTML = cat.cars.map((c) => `<article class="car"><div class="pic"><img src="${esc(photo(c.image, 480, 480))}" alt="" loading="lazy"></div><h3>${esc(c.name)}</h3><p>${esc(c.type)}, up to ${c.seats} people. ${esc(c.description)}</p><b>${idr(c.price)}</b></article>`).join('');
-$('.crew ul').innerHTML = cat.drivers.map((d) => `<li>${d.image ? `<img class="face" src="${esc(photo(d.image, 120, 120))}" alt="">` : `<span class="face" aria-hidden="true">${esc(d.name[0])}</span>`}<div><h3>${esc(d.name)}</h3><p>${esc(d.bio)} Speaks ${esc(d.languages)}.</p></div><span class="fee">${d.fee ? `+ ${idr(d.fee)}` : 'Included'}</span></li>`).join('');
+$('.crew ul').innerHTML = cat.drivers.map((d) => `<li><div class="pic">${d.image ? `<img src="${esc(photo(d.image, 480, 560, true))}" alt="${esc(d.name)}" loading="lazy">${isSample(d.image) ? '<span class="sample">Sample photo</span>' : ''}` : `<span class="initial" aria-hidden="true">${esc(d.name[0])}</span>`}</div><h3>${esc(d.name)}</h3><p>${esc(d.bio)}</p><p class="lang">${esc(d.languages)}</p><b>${d.fee ? `+ ${idr(d.fee)} per day` : 'Included in the car price'}</b></li>`).join('');
 
 const car = cat.cars[0]; const trip = cat.trips[0];
 if (car && trip) {
