@@ -1,0 +1,35 @@
+// Builds a static preview for GitHub Pages into preview/dist: node preview/build.mjs [/base-path]
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { openDb, getSettings } from '../src/db.js';
+import { LISTS } from '../src/schema.js';
+
+const base = process.argv[2] ?? '/plesir-nusa-penida';
+const root = new URL('..', import.meta.url).pathname;
+const dist = join(root, 'preview/dist');
+rmSync(dist, { recursive: true, force: true });
+cpSync(join(root, 'public'), dist, { recursive: true });
+cpSync(join(root, 'src/schema.js'), join(dist, 'js/schema.js'));
+
+const tmp = mkdtempSync(join(tmpdir(), 'preview-'));
+const db = await openDb(`file:${join(tmp, 'p.db')}`);
+const lists = {};
+for (const t of Object.keys(LISTS)) lists[t] = await db.all(`SELECT * FROM ${t} ORDER BY sort`);
+lists.trips.forEach((t) => { t.destination_ids = JSON.parse(t.destination_ids); });
+writeFileSync(join(dist, 'seed.json'), JSON.stringify({ lists, settings: await getSettings(db), reservations: [], emails: [] }));
+db.client.close(); rmSync(tmp, { recursive: true });
+
+const edit = (file, fn) => writeFileSync(join(dist, file), fn(readFileSync(join(dist, file), 'utf8')));
+const must = (s, a, b) => { if (!s.includes(a)) throw new Error(`Preview build: "${a}" not found`); return s.replaceAll(a, b); };
+edit('js/booking.js', (s) => must(s, "location.pathname.split('/').pop()", "location.search.slice(1).split('&')[0]"));
+edit('js/plan.js', (s) => must(s, '/booking/${token}?new', '/booking/?${token}'));
+edit('js/admin.js', (s) => must(s, '/booking/${esc(r.token)}', '/booking/?${esc(r.token)}'));
+const prefix = (s) => s.replace(/(["'`(])\/(?=(?:css|js|img|fonts|plan|admin|booking)(?!\/api)\b)/g, `$1${base}/`).replace(/(href=)"\/(?=["#])/g, `$1"${base}/`);
+for (const f of ['js/booking.js', 'js/plan.js', 'js/admin.js', 'js/home.js', 'js/common.js', 'css/site.css', 'css/admin.css']) edit(f, prefix);
+for (const f of readdirSync(dist).filter((x) => x.endsWith('.html'))) {
+  edit(f, (s) => prefix(s).replace('</title>', `</title><meta name="robots" content="noindex"><script src="${base}/demo.js"></script>`));
+}
+for (const p of ['plan', 'admin', 'booking']) { mkdirSync(join(dist, p)); cpSync(join(dist, `${p}.html`), join(dist, p, 'index.html')); rmSync(join(dist, `${p}.html`)); }
+writeFileSync(join(dist, 'demo.js'), readFileSync(join(root, 'preview/demo.js'), 'utf8').replace('__BASE__', base));
+writeFileSync(join(dist, '.nojekyll'), '');
