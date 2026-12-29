@@ -1,0 +1,20 @@
+{
+  "name": "plesir-nusa-penida",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Booking website and admin for Plesir Nusa Penida",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "express": "^5.3.0",
+    "nodemailer": "^11.4.1"
+  }
+}

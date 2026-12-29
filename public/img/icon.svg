@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><title>Plesir Nusa Penida</title><rect width="120" height="120" rx="26" fill="#06384a"/><g transform="translate(12 11) scale(.96)"><defs><clipPath id="ma"><circle cx="50" cy="39" r="15.5"/></clipPath><clipPath id="mb"><path d="M19 100V41C19 22 32 8.500 50 8.500S81 22 81 39.500 68 70 51 70C46 70 42.500 72 42.500 77V100Z"/></clipPath></defs>
+<path d="M19 84V41C19 22 32 8.500 50 8.500S81 22 81 39.500 68 70 51 70C46 70 42.500 72 42.500 77V87C37 88 32 85.500 27 82 24 80 21.500 78.500 19 78Z" fill="#ffffff"/>
+<g clip-path="url(#mb)"><path d="M10 0H92V33C86 27 82 29 77 25 71 20 66 24 60 21 52 17 46 23 40 22 32 21 31 30 27 33 23 36 22 43 10 46Z" fill="#8ccf4d"/></g>
+<g clip-path="url(#ma)"><rect x="34" y="23" width="32" height="32" fill="#bdeaf0"/><circle cx="50" cy="40" r="7.500" fill="#ffc42e"/><path d="M34 43C38 40.500 42 40.500 46 43S54 45.500 58 43 63 41 66 42.500V56H34Z" fill="#2bb8c9"/></g>
+<path d="M6 82C13 76.500 20 76.500 27 82S41 87.500 48 82 62 76.500 69 82 83 87.500 94 81" fill="none" stroke="#2bb8c9" stroke-width="6.500" stroke-linecap="round"/>
+<path d="M20 93.500C25 90 30 90 35 93.500S46 97 52 93.500 63 90 70 93.500" fill="none" stroke="#2bb8c9" stroke-width="5" stroke-linecap="round"/></g></svg>
