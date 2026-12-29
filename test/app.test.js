@@ -131,3 +131,15 @@ test('automatic confirmation sends the confirmed email straight away', async () 
   assert.ok(sent());
   await new Promise((r) => { setTimeout(r, 300); }); // let the alert email finish
 });
+
+test('the 123456 test login exists only on your own computer', async () => {
+  const { openDb } = await import('../src/db.js');
+  const { ensureAdmin, usesTestPassword } = await import('../src/auth.js');
+  for (const [i, env, expected] of [[1, {}, true], [2, { RENDER: 'true' }, false], [3, { NODE_ENV: 'production' }, false], [4, { DATABASE_URL: 'libsql://x' }, false], [5, { ADMIN_PASSWORD: 'long-enough-password' }, false]]) {
+    const d = await openDb(`file:${join(dir, `l${i}.db`)}`);
+    await ensureAdmin(d, env);
+    assert.equal(await usesTestPassword(d), expected, JSON.stringify(env));
+    if (expected) { await ensureAdmin(d, { ADMIN_EMAIL: 'me@x.co', ADMIN_PASSWORD: 'long-enough-password' }); assert.equal(await usesTestPassword(d), false); }
+    d.client.close();
+  }
+});

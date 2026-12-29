@@ -14,9 +14,18 @@ export function checkPassword(pw, stored) {
 }
 const DUMMY = hashPassword(randomBytes(12).toString('hex'));
 
+// Login for trying the site on your own computer. It is public knowledge (this code is on GitHub),
+// so it is never created on a live server, and server.js only accepts visitors from this computer while it is in use.
+const TEST_PASSWORD = '123456';
+export async function usesTestPassword(db) {
+  return (await db.all('SELECT hash FROM admins')).some((a) => checkPassword(TEST_PASSWORD, a.hash));
+}
+const onOwnComputer = (env) => !env.RENDER && env.NODE_ENV !== 'production' && (!env.DATABASE_URL || env.DATABASE_URL.startsWith('file:'));
+
 // Creates the first admin, and resets the password when ADMIN_PASSWORD changes.
 export async function ensureAdmin(db, env = process.env) {
-  const email = (env.ADMIN_EMAIL || 'admin@localhost').trim().toLowerCase();
+  const local = onOwnComputer(env);
+  const email = (env.ADMIN_EMAIL || (local ? 'admin' : 'admin@localhost')).trim().toLowerCase();
   const admin = await db.get('SELECT * FROM admins ORDER BY id LIMIT 1');
   const applied = await db.get("SELECT value FROM settings WHERE key='env_password'");
   if (env.ADMIN_PASSWORD) {
@@ -27,6 +36,9 @@ export async function ensureAdmin(db, env = process.env) {
     else await db.run('INSERT INTO admins (email, hash) VALUES (?, ?)', [email, hash]);
     await db.run('DELETE FROM sessions');
     await setSetting(db, 'env_password', hashPassword(env.ADMIN_PASSWORD));
+  } else if (local && (!admin || admin.email === 'admin@localhost')) {
+    if (admin) await db.run('UPDATE admins SET email=?, hash=? WHERE id=?', [email, hashPassword(TEST_PASSWORD), admin.id]);
+    else await db.run('INSERT INTO admins (email, hash) VALUES (?, ?)', [email, hashPassword(TEST_PASSWORD)]);
   } else if (!admin) {
     const pw = randomBytes(9).toString('base64url');
     await db.run('INSERT INTO admins (email, hash) VALUES (?, ?)', [email, hashPassword(pw)]);
@@ -55,7 +67,7 @@ export function authRoutes(app, db) {
     const { email = '', password = '' } = req.body;
     const admin = await db.get('SELECT * FROM admins WHERE email=?', [String(email).trim().toLowerCase()]);
     const ok = checkPassword(String(password), admin?.hash || DUMMY);
-    if (!admin || !ok) return res.status(401).json({ error: 'Email or password is not right.' });
+    if (!admin || !ok) return res.status(401).json({ error: 'Username or password is not right.' });
     const id = randomBytes(32).toString('base64url');
     await db.run('DELETE FROM sessions WHERE expires < ?', [Date.now()]);
     await db.run('INSERT INTO sessions VALUES (?, ?, ?)', [sha(id), admin.id, Date.now() + DAYS * 864e5]);

@@ -48,10 +48,11 @@ Needs [Node.js](https://nodejs.org) 20.12 or newer.
 
 ```
 npm install
-cp .env.example .env     # then set ADMIN_EMAIL and ADMIN_PASSWORD
 npm start                # http://localhost:3000 and /admin
 npm test
 ```
+
+Test login on your own computer: username `admin`, password `123456`. While it is in use, the site only opens on that computer. A live server never gets this login; it uses your `ADMIN_EMAIL` and `ADMIN_PASSWORD`. To test emails, copy `.env.example` to `.env` and fill it in.
 
 Forgot the password? Change `ADMIN_PASSWORD` and restart.
 

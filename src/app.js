@@ -165,7 +165,11 @@ export function createApp(db) {
     res.json({ ok: true });
   });
   app.get('/admin/api/emails', async (req, res) => res.json(await db.all('SELECT e.*, r.code FROM emails e LEFT JOIN reservations r ON r.id=e.reservation_id ORDER BY e.id DESC LIMIT 200')));
-  app.post('/admin/api/test-email', async (req, res) => res.json(await mailTest(db, req.admin.email)));
+  app.post('/admin/api/test-email', async (req, res) => {
+    const to = req.admin.email.includes('@') ? req.admin.email : (await getSettings(db)).notify_email;
+    if (!to) throw new UserError('Fill in "Send new booking alerts to" first, then save.');
+    res.json(await mailTest(db, to));
+  });
   app.put('/admin/api/settings', async (req, res) => {
     for (const [k, d] of Object.entries(SETTINGS)) {
       if (!(k in req.body)) continue;
