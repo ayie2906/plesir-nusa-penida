@@ -32,4 +32,8 @@ for (const f of readdirSync(dist).filter((x) => x.endsWith('.html'))) {
 }
 for (const p of ['plan', 'booking']) { mkdirSync(join(dist, p)); cpSync(join(dist, `${p}.html`), join(dist, p, 'index.html')); rmSync(join(dist, `${p}.html`)); }
 writeFileSync(join(dist, 'demo.js'), readFileSync(join(root, 'preview/demo.js'), 'utf8').replace('__BASE__', base));
+// Version every file link, so phones never mix an old style sheet with new pages.
+const v = Date.now().toString(36);
+const stamp = (t) => t.replace(/((?:\/|\.\/)[\w./-]+\.(?:js|css|json))(?=["'`])/g, `$1?v=${v}`);
+for (const f of ['index.html', '404.html', 'plan/index.html', 'booking/index.html', 'demo.js', ...readdirSync(join(dist, 'js')).map((x) => `js/${x}`)]) edit(f, stamp);
 writeFileSync(join(dist, '.nojekyll'), '');
