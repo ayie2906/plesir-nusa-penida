@@ -62,4 +62,4 @@ Files are in `public/img`: `logo-on-light`, `logo-on-dark`, `logo-stacked-on-lig
 
 ## Preview on GitHub Pages
 
-A test version without a server is at https://ayie2906.github.io/plesir-nusa-penida/ (admin: `admin` / `123456`). Bookings and changes stay in each visitor's own browser and no email is sent. `node preview/build.mjs` builds it into `preview/dist`; the `gh-pages` branch holds the published copy.
+A test version without a server is at https://ayie2906.github.io/plesir-nusa-penida/ (customer pages only, no admin). Bookings stay in each visitor's own browser and no email is sent. `node preview/build.mjs` builds it into `preview/dist`; the `gh-pages` branch holds the published copy.
