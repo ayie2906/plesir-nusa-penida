@@ -19,17 +19,17 @@ const destinations = [
 ];
 
 const cars = [
-  ['Toyota Avanza', 'Compact MPV', 5, 700000, 2, 'The standard car on the island. Fits couples, small families and narrow roads.', 'photo-1753805122914-6366c65a4877', 'Zoshua Colah', 'Market range 550,000 to 900,000 per day; most guides say 600,000 to 800,000.'],
+  ['Toyota Avanza', 'Compact MPV', 5, 600000, 2, 'The standard car on the island. Fits couples, small families and narrow roads.', 'photo-1753805122914-6366c65a4877', 'Zoshua Colah', 'infonusapenidatour.com charges 600,000 per car, max 8 hours, with driver, fuel and parking. Wider market: 550,000 to 900,000.'],
   ['Toyota Innova', 'Family MPV', 6, 900000, 1, 'More legroom and a smoother ride for longer days.', 'photo-1627927141576-0256f4c21ab1', 'Jay Kasana', 'Estimate between the Avanza and the premium SUV price.'],
   ['Toyota Fortuner', 'SUV', 5, 1050000, 1, 'High ground clearance for the rough roads in the south.', 'photo-1664783856972-ac9922d7b2d3', 'Devan Mnn', 'Klook premium car (Innova, Fortuner, Pajero) from about US$65.'],
   ['Toyota Hiace', 'Minibus', 12, 1400000, 1, 'One vehicle for groups, with space for bags.', 'photo-1650807486050-a142ea418b19', 'Visual Karsa', 'Estimate. Bali mainland price is about 1,300,000; no Nusa Penida price found.'],
 ];
 
 const drivers = [
-  ['Wayan', 'English, Indonesian', 'Knows the west coast well and starts early to stay ahead of the day-trip crowds.', 0],
-  ['Made', 'English, Indonesian', 'Calm driver, good with children and older guests.', 0],
-  ['Nyoman', 'English, Indonesian', 'Prefers the east and the quiet inland roads.', 0],
-  ['Ketut', 'English, Indonesian', 'Joins you at each stop and takes your photos.', 100000],
+  ['Wayan', 'English, Indonesian', 'Knows the west coast well and starts early to stay ahead of the day-trip crowds.', 0, 'photo-1667722341972-3cd923cb3260', 'George Dagerotip'],
+  ['Made', 'English, Indonesian', 'Calm driver, good with children and older guests.', 0, 'photo-1710563849800-73af5bfc9f36', 'Polina Kuzovkova'],
+  ['Nyoman', 'English, Indonesian', 'Prefers the east and the quiet inland roads.', 0, 'photo-1516011362164-3095a82b0af9', 'Gede Adhiputra'],
+  ['Ketut', 'English, Indonesian', 'Joins you at each stop and takes your photos.', 100000, 'photo-1709211053237-a677db15b48f', 'Abidin Zammi'],
 ];
 
 const extras = [
@@ -60,8 +60,8 @@ export async function seed(db) {
     await db.run('INSERT INTO cars (name, type, seats, price, units, description, image, image_credit, price_note, sort, active) VALUES (?,?,?,?,?,?,?,?,?,?,1)', [name, type, seats, price, units, description, u(img), `${credit} / Unsplash`, note, ++n]);
   }
   n = 0;
-  for (const [name, languages, bio, fee] of drivers) {
-    await db.run('INSERT INTO drivers (name, languages, bio, fee, sort, active) VALUES (?,?,?,?,?,1)', [name, languages, bio, fee, ++n]);
+  for (const [name, languages, bio, fee, img, credit] of drivers) {
+    await db.run('INSERT INTO drivers (name, languages, bio, fee, image, image_credit, sort, active) VALUES (?,?,?,?,?,?,?,1)', [name, languages, bio, fee, u(img), `${credit} / Unsplash`, ++n]);
   }
   n = 0;
   for (const [name, description, pa, pc, pg, dur, note] of extras) {

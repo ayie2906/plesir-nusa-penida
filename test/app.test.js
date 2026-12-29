@@ -68,8 +68,8 @@ test('booking is priced by the server, shared ticket charged once, emails go out
   const r = await call('/api/reservations', { body: { ...booking(), total: 1 } });
   assert.equal(r.status, 201);
   first = (await call(`/api/bookings/${r.data.token}`)).data;
-  // car 700,000 + Kelingking 2x25,000+15,000 + one Diamond/Atuh ticket 3x45,000
-  assert.equal(first.total, 700000 + 65000 + 135000);
+  // car 600,000 + Kelingking 2x25,000+15,000 + one Diamond/Atuh ticket 3x45,000
+  assert.equal(first.total, 600000 + 65000 + 135000);
   assert.equal(first.status, 'pending'); assert.equal(first.driver_phone, '');
   await waitMails(2);
   assert.equal(mails.length, 2);

@@ -26,7 +26,7 @@ No separate child price was found for these places, so the adult price is used.
 
 | Car | Price used | Basis |
 |---|---|---|
-| Toyota Avanza | 700,000 | 550,000 to 900,000 (theworldtravelguy.com), 700,000 to 800,000 (nusapenida.org), 600,000 to 800,000 (virginaustralia.com) |
+| Toyota Avanza | 600,000 | 600,000 per car, max 8 hours (infonusapenidatour.com), 550,000 to 900,000 (theworldtravelguy.com), 700,000 to 800,000 (nusapenida.org), 600,000 to 800,000 (virginaustralia.com) |
 | Toyota Innova | 900,000 | Estimate between Avanza and Fortuner |
 | Toyota Fortuner | 1,050,000 | Klook premium car from about US$65 |
 | Toyota Hiace | 1,400,000 | Estimate. Bali mainland price about 1,300,000; no island price found |
@@ -39,5 +39,20 @@ No separate child price was found for these places, so the adult price is used.
 | Shared snorkelling | 500,000 | About US$31 to US$55 (traveloka.com, trip.com). A marine area fee of 100,000 may apply on top |
 | Lunch | 100,000 | 80,000 to 150,000 per dish (balipremiumtrip.com) |
 | Island entry fee | 25,000 adult, 15,000 child | thebalisun.com, virginaustralia.com |
+
+## Competitor check: infonusapenidatour.com
+
+Private tours from Sanur, price per person for Indonesian guests. Includes return boat, car, driver, fuel and parking; lunch is included except on the south tour. Entrance fees are not listed as included. Foreign guests pay 150,000 more per person.
+
+| People | West or east | East and west | South | Half day and snorkelling |
+|---|---|---|---|---|
+| 1 | 900,000 | 1,100,000 | 900,000 | 1,100,000 |
+| 2 | 550,000 | 600,000 | 600,000 | 800,000 |
+| 4 | 400,000 | 450,000 | 425,000 | 700,000 |
+| 6 | 350,000 | 400,000 | 375,000 | 550,000 |
+
+- Car with driver: 600,000 per car, any side of the island, max 8 hours
+- Return hotel transfer in Bali: 400,000 (Kuta, Legian, airport) or 500,000 per car (Ubud, Nusa Dua, Jimbaran)
+- Harbour to hotel on Nusa Penida: from 200,000 per car
 
 The fee of 100,000 per day for the sample driver Ketut is a placeholder, not a researched price.
