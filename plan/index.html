@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/plesir-nusa-penida/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/plesir-nusa-penida/img/apple-touch-icon.png"><meta name="theme-color" content="#06384a">
+<title>Plan your day | Plesir Nusa Penida</title><meta name="robots" content="noindex"><script src="/plesir-nusa-penida/demo.js"></script>
+<meta name="description" content="Choose destinations, a car and a driver on Nusa Penida and see the full price.">
+<link rel="preload" href="/plesir-nusa-penida/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/plesir-nusa-penida/css/site.css">
+</head>
+<body>
+<header class="top solid"><div class="wrap"><a href="/plesir-nusa-penida/"><img src="/plesir-nusa-penida/img/logo-on-dark.svg" alt="Plesir Nusa Penida" width="146" height="54"></a><nav aria-label="Main"><a class="keep" href="/plesir-nusa-penida/#destinations">See all destinations</a></nav></div></header>
+<main class="wrap">
+<form class="plan" id="plan" novalidate>
+<div>
+  <h1>Plan your day</h1>
+  <fieldset class="step"><legend><span class="n">1</span>When, and how many people?</legend>
+    <div class="g3"><div><label for="date">Trip date</label><input type="date" id="date" name="date" required></div>
+    <div><label for="adults">Adults</label><div class="stepper"><button type="button" aria-label="One adult less">−</button><input id="adults" name="adults" type="number" inputmode="numeric" min="1" max="40" value="2"><button type="button" aria-label="One adult more">+</button></div></div>
+    <div><label for="children">Children</label><div class="stepper"><button type="button" aria-label="One child less">−</button><input id="children" name="children" type="number" inputmode="numeric" min="0" max="40" value="0"><button type="button" aria-label="One child more">+</button></div></div></div>
+  </fieldset>
+  <fieldset class="step" id="s-destinations"><legend><span class="n">2</span>Where do you want to go?</legend>
+    <div class="mapbox"><svg class="map" id="map-m"></svg></div><div class="pick" id="stops" style="margin-top:0"></div></fieldset>
+  <fieldset class="step" id="s-car"><legend><span class="n">3</span>Which car?</legend><div class="pick" id="cars"></div></fieldset>
+  <fieldset class="step" id="s-driver"><legend><span class="n">4</span>Which driver?</legend><div class="pick" id="drivers"></div></fieldset>
+  <fieldset class="step" id="s-extras"><legend><span class="n">5</span>Anything extra?</legend><div class="pick" id="extras"></div></fieldset>
+  <fieldset class="step"><legend><span class="n">6</span>Your details</legend>
+    <div class="g2">
+      <div><label for="name">Full name</label><input id="name" name="name" autocomplete="name"></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+      <div><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+61 400 000 000"></div>
+      <div><label for="pickup_time">Pickup time</label><input id="pickup_time" name="pickup_time" type="time" value="08:00"></div>
+      <div class="full"><label for="pickup_place">Pickup place on Nusa Penida</label><input id="pickup_place" name="pickup_place" placeholder="Harbour or hotel name"></div>
+      <div class="full"><label for="notes">Notes for us (optional)</label><textarea id="notes" name="notes" placeholder="Boat arrival time, child seat, food needs"></textarea></div>
+      <div hidden><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    </div></fieldset>
+</div>
+<aside class="panel" id="summary"><svg class="map" id="map"></svg><div class="in"><h2 class="sr">Your day</h2><p class="day"></p><div class="warn" hidden></div><table class="bill"></table>
+</div><div class="pay"><p class="err" role="alert" hidden></p><button class="btn wide">Send booking request</button><p class="fine">No payment now. We email you when your trip is confirmed.</p></div></aside>
+</form>
+</main>
+<footer class="bottom"><div class="wrap"></div></footer>
+<div class="dock" id="mdock" hidden><div><span><b></b><small></small></span><a class="btn" href="#summary">See total</a></div></div>
+<script type="module" src="/plesir-nusa-penida/js/plan.js"></script>
+</body></html>

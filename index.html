@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/plesir-nusa-penida/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/plesir-nusa-penida/img/apple-touch-icon.png"><meta name="theme-color" content="#06384a">
+<title>Plesir Nusa Penida: private car, driver and day trips</title><meta name="robots" content="noindex"><script src="/plesir-nusa-penida/demo.js"></script>
+<meta name="description" content="Plan your own day on Nusa Penida. Choose your destinations, your car and your driver, and see the full price before you book.">
+<meta property="og:title" content="Plesir Nusa Penida"><meta property="og:description" content="Choose your destinations, your car and your driver on Nusa Penida."><meta property="og:image" content="https://images.unsplash.com/photo-1541666282672-5f4aad922c63?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75">
+<link rel="preload" href="/plesir-nusa-penida/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/plesir-nusa-penida/css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/plesir-nusa-penida/"><img src="/plesir-nusa-penida/img/logo-on-dark.svg" alt="Plesir Nusa Penida" width="168" height="62"></a>
+<nav aria-label="Main"><a href="#trips">Trips</a><a href="#destinations">Destinations</a><a href="#cars">Cars and drivers</a><a href="#prices">Prices</a><a class="keep" href="/plesir-nusa-penida/plan">Plan your day</a></nav></div></header>
+<main>
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1541666282672-5f4aad922c63?auto=format&amp;fit=crop&amp;w=1800&amp;q=72" srcset="https://images.unsplash.com/photo-1541666282672-5f4aad922c63?auto=format&amp;fit=crop&amp;w=900&amp;q=70 900w, https://images.unsplash.com/photo-1541666282672-5f4aad922c63?auto=format&amp;fit=crop&amp;w=1800&amp;q=72 1800w" sizes="100vw" alt="Kelingking headland on Nusa Penida above a white beach and turquoise water" fetchpriority="high">
+  <div class="wrap">
+    <h1>See Nusa&nbsp;Penida your&nbsp;way</h1>
+    <p>Pick the places you want to see, the car that fits your group and the driver you like. You see the full price before you book.</p>
+    <form class="start" id="start">
+      <div><label for="date">Trip date</label><input type="date" id="date" name="date"></div>
+      <div><label for="adults">Adults</label><div class="stepper"><button type="button" aria-label="One adult less">−</button><input id="adults" type="number" inputmode="numeric" min="1" max="40" value="2"><button type="button" aria-label="One adult more">+</button></div></div>
+      <div><label for="children">Children</label><div class="stepper"><button type="button" aria-label="One child less">−</button><input id="children" type="number" inputmode="numeric" min="0" max="40" value="0"><button type="button" aria-label="One child more">+</button></div></div>
+      <button class="btn">Plan your day</button>
+    </form>
+  </div>
+</div>
+<section class="trips" id="trips"><div class="wrap"><h2>Start with a ready-made route</h2><p class="lead">Use one as it is, or add and remove stops on the next page.</p><div id="triplist"></div></div></section>
+<section id="destinations"><div class="wrap"><div class="sidehead"><div><h2>Choose your destinations</h2><p class="lead">Every place is an add-on. The price is the entrance fee, and we put it on one bill with your car.</p></div><div class="tabs" role="group" aria-label="Side of the island"></div></div><div class="places"></div></div></section>
+<section class="fleet" id="cars"><div class="wrap"><h2>Pick a car, then a driver</h2><p class="lead">The price is per car for the whole day, with a driver and fuel. It does not change with the number of people.</p><div class="cars"></div>
+<div class="crew"><div><h2>Your driver</h2><p class="lead">Choose someone, or let us pick whoever is free on your date.</p></div><ul></ul></div></div></section>
+<section id="prices"><div class="wrap cost"><div><h2>What a day costs</h2><p class="lead" id="exintro"></p><table class="bill" id="example"></table></div>
+<div><h2>Good to know</h2><div style="margin-top:26px" id="faq"></div></div></div></section>
+</main>
+<footer class="bottom"><div class="wrap"></div></footer>
+<div class="dock" hidden><div><span aria-live="polite"><b></b><small></small></span><a class="btn" href="/plesir-nusa-penida/plan">Continue</a></div></div>
+<noscript><p style="padding:20px">This site needs JavaScript to show trips and prices.</p></noscript>
+<script type="module" src="/plesir-nusa-penida/js/home.js"></script>
+</body></html>
