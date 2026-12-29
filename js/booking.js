@@ -1,5 +1,5 @@
-import { $, api, esc, footer, idr, longDate } from './common.js?v=my82a5rx';
-import { drawMap } from './map.js?v=my82a5rx';
+import { $, api, esc, footer, idr, longDate } from './common.js?v=my82carb';
+import { drawMap } from './map.js?v=my82carb';
 
 const cat = await api('/api/catalog').catch(() => null);
 if (cat) footer(cat);
