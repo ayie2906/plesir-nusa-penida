@@ -11,7 +11,7 @@
   const stop = (error, status = 400, field) => { throw { status, body: { error, field } }; };
   const NOTE = 'this is a preview, no email leaves your phone or computer.';
 
-  async function handle(path, method, body) {
+  async function handle(path, body) {
     const [{ LISTS, SETTINGS, publicRow }, { quote }, seed] = await libs;
     const s = load(seed);
     const L = s.lists;
@@ -66,68 +66,13 @@
       return { ...full(r), driver_phone: r.status === 'confirmed' ? full(r).driver_phone : '', stop_ids: r.lines.filter((l) => l.kind === 'stop').map((l) => l.ref) };
     }
 
-    if (p === '/admin/api/login') {
-      if (String(body.email).trim().toLowerCase() !== 'admin' || body.password !== '123456') stop('Username or password is not right.', 401);
-      s.in = true; return { email: 'admin' };
-    }
-    if (!s.in) stop('Log in to continue.', 401);
-    if (p === '/admin/api/logout') { s.in = false; return {}; }
-    if (p === '/admin/api/password') stop('The password cannot be changed in the preview.');
-    if (p === '/admin/api/test-email') return { status: 'preview', error: NOTE };
-    if (p === '/admin/api/emails') return s.emails;
-    if (p === '/admin/api/state') {
-      return { schema: LISTS, settingsSchema: SETTINGS, settings: s.settings, lists: Object.fromEntries(Object.entries(L).map(([k, v]) => [k, [...v].sort((a, b) => a.sort - b.sort || a.id - b.id)])), reservations: s.reservations.map(full).sort((a, b) => (b.date + b.pickup_time).localeCompare(a.date + a.pickup_time)), mail: 'preview', today: today(), admin: 'admin' };
-    }
-    if (p === '/admin/api/images') return { url: await new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(body); }) };
-    if (p === '/admin/api/settings') {
-      for (const [k, d] of Object.entries(SETTINGS)) if (k in body) s.settings[k] = d.type === 'bool' ? (body[k] ? '1' : '0') : k === 'whatsapp' ? String(body[k]).replace(/\D/g, '') : String(body[k]);
-      return { settings: s.settings };
-    }
-    m = p.match(/^\/admin\/api\/lists\/(\w+)(?:\/(\d+))?$/);
-    if (m) {
-      const [, t, id] = m;
-      if (method === 'DELETE') { L[t] = L[t].filter((x) => x.id !== Number(id)); return {}; }
-      const item = {};
-      for (const f of LISTS[t].fields) {
-        const v = body[f.name];
-        if (f.required && !v) stop(`${f.label} is needed.`, 400, f.name);
-        if (['money', 'int'].includes(f.type)) { const n = Number(v || 0); if (!Number.isSafeInteger(n) || n < 0) stop(`${f.label} must be a whole number, 0 or more.`, 400, f.name); item[f.name] = n; } else if (f.type === 'real') item[f.name] = v === '' || v == null ? null : Number(v);
-        else if (f.type === 'bool') item[f.name] = v ? 1 : 0; else item[f.name] = v ?? '';
-      }
-      if (id) Object.assign(find(t, id), item); else L[t].push({ id: next(L[t]), ...item });
-      return {};
-    }
-    m = p.match(/^\/admin\/api\/reservations\/(\d+)(\/email)?$/);
-    if (m) {
-      const r = s.reservations.find((x) => x.id === Number(m[1])) || stop('This reservation no longer exists.', 404);
-      const kinds = { pending: 'received', confirmed: 'confirmed', cancelled: 'cancelled' };
-      if (m[2]) return { mail: mail(r, kinds[r.status]) };
-      if (method === 'GET') return { ...full(r), emails: s.emails.filter((e) => e.reservation_id === r.id), ...avail(r.date, r.id) };
-      if (method === 'DELETE') { s.reservations = s.reservations.filter((x) => x !== r); s.emails = s.emails.filter((e) => e.reservation_id !== r.id); return {}; }
-      const n = { ...r, ...body, car_id: Number(body.car_id || r.car_id), driver_id: 'driver_id' in body ? Number(body.driver_id) || null : r.driver_id, adjustment: Number(body.adjustment || 0) };
-      const car = find('cars', n.car_id); const driver = find('drivers', n.driver_id);
-      const a = avail(n.date, r.id);
-      if (['pending', 'confirmed'].includes(n.status)) {
-        if (a.fullCars.includes(n.car_id)) stop('That car is fully booked on this date.', 409, 'car_id');
-        if (a.busyDrivers.includes(n.driver_id)) stop('That driver is booked or off on this date.', 409, 'driver_id');
-      }
-      if (n.car_id !== r.car_id || n.driver_id !== r.driver_id) {
-        const q = quote({ car, driver, stops: [], extras: [], adults: 0, children: 0 }).lines;
-        n.lines = [...q, ...r.lines.filter((l) => !['car', 'driver'].includes(l.kind))];
-      }
-      n.total = n.lines.reduce((x, l) => x + l.amount, 0) + n.adjustment;
-      if (n.total < 0) stop('The price change makes the total negative.', 400, 'adjustment');
-      const changed = n.status !== r.status && ['confirmed', 'cancelled'].includes(n.status);
-      Object.assign(r, n);
-      return { reservation: full(r), mail: changed ? mail(r, n.status) : null };
-    }
     return stop('Not found.', 404);
   }
 
   window.fetch = async (url, o = {}) => {
-    if (typeof url !== 'string' || !/^\/(admin\/)?api\//.test(url)) return real(url, o);
+    if (typeof url !== 'string' || !/^\/api\//.test(url)) return real(url, o);
     let status = 200; let out;
-    try { out = await handle(url, o.method || 'GET', typeof o.body === 'string' ? JSON.parse(o.body) : o.body); save(); } catch (e) { if (!e.status) throw e; status = e.status; out = e.body; }
+    try { out = await handle(url, typeof o.body === 'string' ? JSON.parse(o.body) : o.body); save(); } catch (e) { if (!e.status) throw e; status = e.status; out = e.body; }
     return new Response(JSON.stringify(out), { status, headers: { 'Content-Type': 'application/json' } });
   };
 
