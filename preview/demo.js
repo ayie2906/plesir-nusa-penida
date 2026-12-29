@@ -5,8 +5,16 @@
   const real = window.fetch.bind(window);
   const libs = Promise.all([import(`${BASE}/js/schema.js`), import(`${BASE}/js/pricing.js`), real(`${BASE}/seed.json`).then((r) => r.json())]);
   let mem = null;
-  const load = (seed) => { try { mem = JSON.parse(localStorage.getItem(KEY)) || mem; } catch { /* storage blocked */ } return mem || (mem = structuredClone(seed)); };
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { /* full or blocked: keep in memory */ } };
+  // Only bookings are remembered. Prices, photos and drivers always come fresh from seed.json.
+  const load = (seed) => {
+    if (!mem) {
+      let old = {};
+      try { old = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* storage blocked */ }
+      mem = { ...structuredClone(seed), reservations: old.reservations || [], emails: old.emails || [] };
+    }
+    return mem;
+  };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ reservations: mem.reservations, emails: mem.emails })); } catch { /* full or blocked: keep in memory */ } };
   const today = (n = 0) => new Date(Date.now() + 8 * 3600e3 + n * 864e5).toISOString().slice(0, 10);
   const stop = (error, status = 400, field) => { throw { status, body: { error, field } }; };
   const NOTE = 'this is a preview, no email leaves your phone or computer.';
